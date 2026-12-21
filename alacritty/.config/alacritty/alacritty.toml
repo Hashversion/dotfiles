@@ -1,47 +1,28 @@
-[colors.bright]
-black = "0x676e95"
-blue = "0x91ddff"
-cyan = "0xaaffe4"
-green = "0xceffab"
-magenta = "0xc991e1"
-red = "0xff92d0"
-white = "0xf7f7fb"
-yellow = "0xffe585"
+general.import = [ "~/.local/state/omarchy/current/theme/alacritty.toml" ]
 
-[colors.normal]
-black = "0x1a1b26"
-blue = "0x7aa2f7"
-cyan = "0x4cbf99"
-green = "0x9ece6a"
-magenta = "0xd57bff"
-red = "0xf7768e"
-white = "0xd9d7ce"
-yellow = "0xe0af68"
+[env]
+TERM = "xterm-256color"
 
-[colors.primary]
-background = "#0d1117"
-foreground = "#afb8c1"
-
-[cursor]
-style.shape = "Beam"
-style.blinking = "On"
+[terminal]
+osc52 = "CopyPaste"
 
 [font]
-size = 12
-
-[font.normal]
-family = "GeistMono Nerd Font"
-# family = "Geist Mono"
-style = "Regular"
+normal = { family = "JetBrainsMono Nerd Font" }
+bold = { family = "JetBrainsMono Nerd Font" }
+italic = { family = "JetBrainsMono Nerd Font" }
+size = 9
 
 [window]
-decorations = "full"
-opacity = 0.98
+padding.x = 3
+padding.y = 3
+decorations = "None"
 
-[window.dimensions]
-columns = 120
-lines = 30
-
-[window.padding]
-x = 8
-y = 8
+[keyboard]
+bindings = [
+{ key = "Insert", mods = "Shift", action = "Paste" },
+{ key = "Insert", mods = "Control", action = "Copy" },
+# Send Shift+Return as CSI-u so TUIs can distinguish it from Return without treating it as Alt+Return.
+{ key = "Return", mods = "Shift", chars = "\u001B[13;2u" },
+# Legacy encoding sends Alt+Shift+Return the same as Alt+Return; send CSI-u so tmux can match M-S-Enter.
+{ key = "Return", mods = "Alt|Shift", chars = "\u001B[13;4u" }
+]
